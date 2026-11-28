@@ -1,0 +1,163 @@
+# Operating Systems – Assignment 2
+
+## Exercise 1: Using `fork()` in C
+
+The `fork()` system call creates a new process called the child process.
+
+It returns:
+- `0` to the child process.
+- A positive value (the child process ID) to the parent process.
+- `-1` if process creation fails.
+
+The `getpid()` function returns the Process ID (PID) of the calling process.
+
+**Code explanation:**
+- `fork()` creates a child process.
+- `if (pid == 0)` checks whether the code is running in the child process.
+- `else if (pid > 0)` checks whether the code is running in the parent process.
+- `else` handles a fork failure.
+- `getpid()` displays the PID of the current process.
+
+## Exercise 2: Starting Processes in the Background
+
+The `sleep` command pauses execution for a specified number of seconds.
+
+The `&` symbol runs a command in the background, allowing the terminal to accept other commands.
+
+**Example:**
+```bash
+sleep 300 &
+```
+This command runs `sleep` in the background for 300 seconds (5 minutes).
+
+**The `jobs` command:**
+
+Displays the background and stopped jobs started from the current shell.
+
+## Exercise 3: Stopping Processes
+
+**The `ps` command:**
+
+Displays information about processes associated with the current terminal.
+
+**The `ps aux` command:**
+
+Displays detailed information about processes running on the system.
+
+**The `ps aux | grep sleep` command:**
+
+- `ps aux` displays the processes running on the system.
+- `|` (pipe) sends the output of the first command to the second command.
+- `grep sleep` filters the output and displays lines containing the word `sleep`.
+
+**The `kill PID` command:**
+
+Sends a signal to a process using its Process ID (PID). By default, it sends `SIGTERM`, which requests the process to terminate.
+
+## Exercise 4: Pausing and Resuming a Process
+
+**The `kill -STOP PID` command:**
+
+Sends the `SIGSTOP` signal to temporarily stop a process.
+
+**The `kill -CONT PID` command:**
+
+Sends the `SIGCONT` signal to resume a stopped process.
+
+Replace `PID` with the actual process ID.
+
+## Exercise 5: Role of the Linker
+
+**Linker:**
+
+The linker combines object files and libraries to create an executable program. It resolves references between functions and variables defined in different files.
+
+In this example:
+- `file1.c` contains the definition of the `hello()` function.
+- `file2.c` contains the `main()` function, which calls `hello()`.
+
+**Command:**
+```bash
+gcc file1.c file2.c -o output_program
+```
+
+This command compiles and links both source files into one executable program named `output_program`.
+
+**Code explanation:**
+- `file1.c` defines the `hello()` function and prints a message.
+- `file2.c` declares the `hello()` function and calls it from `main()`.
+- The linker connects the function call in `file2.c` to its definition in `file1.c`.
+
+## Exercise 6: Role of the Loader
+
+**Loader:**
+
+The loader is part of the operating system. It loads an executable program into memory and prepares it for execution. It also helps load the required shared libraries.
+
+**Command:**
+```bash
+ldd simple_program
+```
+
+This command displays the shared libraries required by the executable program. It helps us identify the libraries that the program depends on.
+
+## C Source Files Explanation
+
+### 1. process_creation.c
+
+This program demonstrates process creation using `fork()`.
+
+- `#include <stdio.h>` provides input and output functions such as `printf()`.
+- `#include <unistd.h>` provides the declarations for `fork()` and `getpid()`.
+- `pid_t pid = fork();` creates a child process and stores the return value.
+- The `if` and `else if` conditions identify whether the code is running in the child or parent process.
+- `getpid()` displays the process ID.
+- `return 0;` indicates successful program termination.
+
+### 2. file1.c
+
+This file defines the `hello()` function.
+
+- `#include <stdio.h>` provides the `printf()` function.
+- `void hello()` defines a function that does not return a value.
+- `printf()` displays the message: `Hello from file1!`.
+
+### 3. file2.c
+
+This file contains the `main()` function.
+
+- `void hello();` declares the function defined in `file1.c`.
+- `int main()` is the entry point of the program.
+- `hello();` calls the function defined in `file1.c`.
+- `return 0;` indicates successful execution.
+
+### 4. simple_program.c
+
+This is a simple C program that prints a message.
+
+- `#include <stdio.h>` provides the `printf()` function.
+- `int main()` is the starting point of the program.
+- `printf()` displays `This is a simple program.`
+- `return 0;` indicates successful execution.
+
+## Makefile Explanation
+
+A Makefile is a file used by the `make` utility to automate the compilation process.
+
+- `GCC = gcc` defines the compiler command.
+- `all` is the default target and builds all three executable programs.
+- `process_creation` compiles `process_creation.c`.
+- `output_program` compiles and links `file1.c` and `file2.c`.
+- `simple_program` compiles `simple_program.c`.
+- `clean` removes the generated executable files.
+
+**Commands:**
+```bash
+make
+```
+Compiles all programs.
+
+```bash
+make clean
+```
+Removes the generated executable files.
